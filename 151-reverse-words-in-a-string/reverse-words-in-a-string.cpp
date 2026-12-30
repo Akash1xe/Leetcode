@@ -32,8 +32,9 @@ public:
 
             while (i < n && s[i] != ' ') {
                 s[right] = s[i];
-                right++;
                 i++;
+                right++;
+                
             }
 
             reverseRange(s, left, right - 1);
