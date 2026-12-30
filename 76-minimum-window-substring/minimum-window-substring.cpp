@@ -1,44 +1,50 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
-        unordered_map<char, int> need, window;
+        int n = s.size();
+        int m = t.size();
 
-        for (char ch : t) {
-            need[ch]++;
+        if (m > n || m == 0)
+            return "";
+
+        vector<int> hash(256, 0);
+
+        for (int i = 0; i < m; i++) {
+            hash[t[i]]++;
         }
 
-        int required = need.size();
-        int formed = 0;
+        int l = 0;
+        int r = 0;
 
-        int left = 0;
-        int start = 0;
-        int mini = INT_MAX;
+        int cnt = 0;
+        int minLen = INT_MAX;
+        int sIndex = -1;
 
-        for (int right = 0; right < s.size(); right++) {
-            char ch = s[right];
-            window[ch]++;
-
-            if (need.count(ch) && window[ch] == need[ch]) {
-                formed++;
+        while (r < n) {
+            if (hash[s[r]] > 0) {
+                cnt++;
             }
 
-            while (formed == required) {
-                if (right - left + 1 < mini) {
-                    mini = right - left + 1;
-                    start = left;
+            hash[s[r]]--;
+
+            while (cnt == m) {
+                if (r - l + 1 < minLen) {
+                    minLen = r - l + 1;
+                    sIndex = l;
                 }
 
-                char removed = s[left];
+                hash[s[l]]++;
 
-                if (need.count(removed) && window[removed] == need[removed]) {
-                    formed--;
+                if (hash[s[l]] > 0) {
+                    cnt--;
                 }
 
-                window[removed]--;
-                left++;
+                l++;
             }
+
+            r++;
         }
 
-        return mini == INT_MAX ? "" : s.substr(start, mini);
+        return (sIndex == -1) ? "" : s.substr(sIndex, minLen);
     }
 };
