@@ -34,12 +34,12 @@ public:
                 s[right] = s[i];
                 i++;
                 right++;
-                
             }
 
             reverseRange(s, left, right - 1);
 
-            s[right++] = ' ';
+            s[right] = ' ';
+            right++;
 
             left = right;
         }
